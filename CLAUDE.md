@@ -20,10 +20,11 @@ There are no tests yet.
 
 ## Architecture
 
-- `src/api/tvmaze.ts` — `Show` type and `fetchShows()` (`GET /shows?page=N`, first 20 items).
-- `src/hooks/useShows.ts` — TanStack Query hook around `fetchShows`.
-- `src/components/` — `ShowCard`, `Spinner`.
-- `src/pages/CatalogPage.tsx` — loading / error / grid states.
+- `src/api/tvmaze.ts` — `Show` type, `fetchShows()` (`GET /shows?page=N`, first 20 items) and `searchShows()` (`GET /search/shows?q=`).
+- `src/hooks/useShows.ts`, `useSearchShows.ts` — TanStack Query hooks around `fetchShows` / `searchShows`.
+- `src/hooks/useDebouncedValue.ts` — debounce for the search input (300 ms).
+- `src/components/` — `ShowCard`, `Spinner`, `SearchInput`.
+- `src/pages/CatalogPage.tsx` — search input; catalog (loading / error / grid) when the query is empty, else search results (loading / error / «Нічого не знайдено» / grid).
 - `src/pages/NotFoundPage.tsx` — `*` route; `src/pages/ErrorPage.tsx` — router `errorElement` (404 → NotFoundPage, else a generic error).
 - `src/main.tsx` — `QueryClientProvider` and the router (`/`, `*`, shared `errorElement` on a pathless parent route).
 
