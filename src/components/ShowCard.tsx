@@ -1,8 +1,12 @@
 import type { Show } from '../api/tvmaze'
 
-export function ShowCard({ show }: { show: Show }) {
+export function ShowCard({ show, onSelect }: { show: Show; onSelect: (show: Show) => void }) {
   return (
-    <article className="overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+    <button
+      type="button"
+      onClick={() => onSelect(show)}
+      className="block w-full cursor-pointer overflow-hidden rounded-lg bg-white text-left shadow-sm ring-1 ring-slate-200 transition hover:shadow-md hover:ring-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500 dark:bg-slate-800 dark:ring-slate-700 dark:hover:ring-slate-500"
+    >
       {show.image ? (
         <img
           src={show.image.medium}
@@ -11,13 +15,13 @@ export function ShowCard({ show }: { show: Show }) {
           className="aspect-[210/295] w-full object-cover"
         />
       ) : (
-        <div className="flex aspect-[210/295] w-full items-center justify-center bg-slate-200 text-sm text-slate-500 dark:bg-slate-700 dark:text-slate-400">
+        <span className="flex aspect-[210/295] w-full items-center justify-center bg-slate-200 text-sm text-slate-500 dark:bg-slate-700 dark:text-slate-400">
           Немає зображення
-        </div>
+        </span>
       )}
-      <h2 className="truncate p-3 text-sm font-medium text-slate-900 dark:text-slate-100" title={show.name}>
+      <span className="block truncate p-3 text-sm font-medium text-slate-900 dark:text-slate-100" title={show.name}>
         {show.name}
-      </h2>
-    </article>
+      </span>
+    </button>
   )
 }

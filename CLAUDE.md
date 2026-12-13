@@ -24,7 +24,8 @@ There are no tests yet.
 - `src/hooks/useShows.ts`, `useSearchShows.ts` — TanStack Query hooks around `fetchShows` / `searchShows`.
 - `src/hooks/useDebouncedValue.ts` — debounce for the search input (300 ms).
 - `src/hooks/useTheme.ts` — light/dark theme state; toggles the `dark` class and `color-scheme` on `<html>` and saves the choice to `localStorage.theme`.
-- `src/components/` — `ShowCard`, `Spinner`, `SearchInput`, `ThemeToggle` (icon button next to the catalog heading).
+- `src/components/` — `ShowCard` (button; opens the details modal), `ShowModal` (native `<dialog>` with show details; hides empty fields; closes by button, Esc, backdrop click), `Spinner`, `SearchInput`, `ThemeToggle` (icon button next to the catalog heading).
+- `CatalogPage` keeps the selected show in local state (not in the URL); the modal uses data from the list, no extra request.
 - Theme: `src/index.css` defines a class-based `dark:` variant (`.dark` on `<html>`); an inline script in `index.html` applies the saved theme before React renders (default: light).
 - `src/pages/CatalogPage.tsx` — search input; catalog (loading / error / grid) when the query is empty, else search results (loading / error / «Нічого не знайдено» / grid).
 - `src/pages/NotFoundPage.tsx` — `*` route; `src/pages/ErrorPage.tsx` — router `errorElement` (404 → NotFoundPage, else a generic error).
