@@ -23,7 +23,9 @@ There are no tests yet.
 - `src/api/tvmaze.ts` — `Show` type, `fetchShows()` (`GET /shows?page=N`, first 20 items) and `searchShows()` (`GET /search/shows?q=`).
 - `src/hooks/useShows.ts`, `useSearchShows.ts` — TanStack Query hooks around `fetchShows` / `searchShows`.
 - `src/hooks/useDebouncedValue.ts` — debounce for the search input (300 ms).
-- `src/components/` — `ShowCard`, `Spinner`, `SearchInput`.
+- `src/hooks/useTheme.ts` — light/dark theme state; toggles the `dark` class and `color-scheme` on `<html>` and saves the choice to `localStorage.theme`.
+- `src/components/` — `ShowCard`, `Spinner`, `SearchInput`, `ThemeToggle` (icon button next to the catalog heading).
+- Theme: `src/index.css` defines a class-based `dark:` variant (`.dark` on `<html>`); an inline script in `index.html` applies the saved theme before React renders (default: light).
 - `src/pages/CatalogPage.tsx` — search input; catalog (loading / error / grid) when the query is empty, else search results (loading / error / «Нічого не знайдено» / grid).
 - `src/pages/NotFoundPage.tsx` — `*` route; `src/pages/ErrorPage.tsx` — router `errorElement` (404 → NotFoundPage, else a generic error).
 - `src/main.tsx` — `QueryClientProvider` and the router (`/`, `*`, shared `errorElement` on a pathless parent route).

@@ -3,6 +3,7 @@ import type { Show } from '../api/tvmaze'
 import { SearchInput } from '../components/SearchInput'
 import { ShowCard } from '../components/ShowCard'
 import { Spinner } from '../components/Spinner'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { useSearchShows } from '../hooks/useSearchShows'
 import { useShows } from '../hooks/useShows'
@@ -25,7 +26,7 @@ function Catalog() {
   return shows ? (
     <>
       {isError && (
-        <p role="alert" className="mb-4 text-sm text-red-600">
+        <p role="alert" className="mb-4 text-sm text-red-600 dark:text-red-400">
           Не вдалося оновити дані. Показано збережений список.
         </p>
       )}
@@ -34,7 +35,7 @@ function Catalog() {
   ) : isPending ? (
     <Spinner />
   ) : (
-    <p role="alert" className="py-16 text-center text-red-600">
+    <p role="alert" className="py-16 text-center text-red-600 dark:text-red-400">
       Не вдалося завантажити серіали
     </p>
   )
@@ -47,12 +48,12 @@ function SearchResults({ query }: { query: string }) {
     return (
       <>
         {isError && (
-          <p role="alert" className="mb-4 text-sm text-red-600">
+          <p role="alert" className="mb-4 text-sm text-red-600 dark:text-red-400">
             Не вдалося оновити результати. Показано збережений список.
           </p>
         )}
         {shows.length === 0 ? (
-          <p className="py-16 text-center text-slate-500">Нічого не знайдено</p>
+          <p className="py-16 text-center text-slate-500 dark:text-slate-400">Нічого не знайдено</p>
         ) : (
           <ShowGrid shows={shows} />
         )}
@@ -61,7 +62,7 @@ function SearchResults({ query }: { query: string }) {
   }
   if (isPending) return <Spinner />
   return (
-    <p role="alert" className="py-16 text-center text-red-600">
+    <p role="alert" className="py-16 text-center text-red-600 dark:text-red-400">
       Не вдалося виконати пошук
     </p>
   )
@@ -73,7 +74,10 @@ export function CatalogPage() {
 
   return (
     <main className="mx-auto max-w-6xl p-6">
-      <h1 className="mb-6 text-3xl font-bold text-slate-900">Серіали</h1>
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">Серіали</h1>
+        <ThemeToggle />
+      </div>
       <SearchInput value={query} onChange={setQuery} />
       {trimmed === '' ? <Catalog /> : <SearchResults query={trimmed} />}
     </main>
